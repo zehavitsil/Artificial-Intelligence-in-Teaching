@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>כלים אינטראקטיביים להצגת נושא לימודי - זהבית סילוואל, מכללת קיי תשפ"ז</title>
+    
+    <!-- טעינת Tailwind CSS לעיצוב מודרני, צבעוני ורספונסיבי -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- טעינת גופנים עבריים איכותיים מ-Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- הגדרות מותאמות ל-Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Heebo', 'sans-serif'],
+                        serif: ['"Frank Ruhl Libre"', 'serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -12px rgba(45, 58, 66, 0.08)',
+                        'glow': '0 12px 32px -10px rgba(61, 90, 99, 0.18)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- עיצובים משלימים לאנימציות עדינות, כרטיסיות מתהפכות ותבנית קלאסית -->
+    <style>
+        body {
+            font-family: 'Heebo', sans-serif;
+            background-color: #f8f6f2;
+            color: #2d3a42;
+            overflow-x: hidden;
+        }
+
+        /* תבנית גיאומטרית קלאסית עדינה לרקע ההירו (בהשראת יוון ורומא) */
+        .classical-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* אפקט היפוך תלת-ממדי לכרטיסיות ההתנסות */
+        .flip-card {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* אנימציית הופעה חלקה ללשוניות */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+
+        /* התאמה להדפסה */
+        @media print {
+            .no-print { display: none !important; }
+            .tool-tab-panel { display: block !important; margin-bottom: 1rem; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#d8e6e2] selection:text-[#233835]">
+
+    <!-- ==================== סרגל ניווט עליון ==================== -->
+    <header class="sticky top-0 z-40 bg-[#fdfcf9]/90 backdrop-blur-md border-b border-stone-200/80 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- לוגו וכותרת האתר -->
+                <a href="#top" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#4d6e78] to-[#68877d] flex items-center justify-center text-stone-50 shadow-sm group-hover:scale-105 transition-transform shrink-0">
+                        <!-- אייקון עמוד יווני / ספר SVG -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M4 18h16M6 18V9m4 9V9m4 9V9m4 9V9M3 9l9-5 9 5H3z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block font-extrabold text-slate-800 text-sm sm:text-base leading-tight">כלים אינטראקטיביים להצגת נושא לימודי</span>
+                        <span class="block text-xs text-[#54756e] font-medium">זהבית סילוואל • מכללת קיי תשפ"ז</span>
+                    </div>
+                </a>
+
+                <!-- קישורי ניווט למסכים רחבים -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+                    <a href="#why-active" class="hover:text-[#3d5a63] transition-colors">למה לא רק מצגת?</a>
+                    <a href="#tools-section" class="hover:text-[#3d5a63] transition-colors">7 הכלים והמדריכים</a>
+                    <a href="#compass-section" class="hover:text-[#3d5a63] transition-colors">מצפן בחירת כלי</a>
+                    <a href="#flashcard-demo" class="hover:text-[#3d5a63] transition-colors">התנסות חיה</a>
+                </nav>
+
+                <!-- כפתור פתיחת כל הלשוניות / פעולה מהירה -->
+                <div class="flex items-center gap-2">
+                    <button id="toggleAllViewBtn" onclick="toggleAllPanelsMode()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#edf3f1] text-[#34524d] hover:bg-[#dfeae6] border border-[#cfdfda] transition-all cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <span id="toggleAllViewText">הרחב הכל</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== אזור פתיחה (Hero) ==================== -->
+    <section id="top" class="relative overflow-hidden bg-gradient-to-bl from-[#314752] via-[#3e5b63] to-[#4c6b68] text-stone-50">
+        <div class="absolute inset-0 classical-pattern opacity-30"></div>
+        <!-- עיגולי אור עדינים ורגועים ברקע -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-[#e6ccb2]/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-[#a8c7be]/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+            <div class="max-w-4xl mx-auto text-center">
+                <!-- תגית עליונה -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-[#f0dec6] text-xs sm:text-sm font-semibold mb-6">
+                    <span>🏛️</span>
+                    <span>הוראת היסטוריה | יוון ורומא העתיקה</span>
+                </div>
+
+                <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-4">
+                    כלים אינטראקטיביים <br class="hidden sm:inline">
+                    <span class="text-[#ebd6b7]">להצגת נושא לימודי</span>
+                </h1>
+
+                <p class="text-base sm:text-xl font-semibold text-[#cde0db] tracking-wide mb-6">
+                    זהבית סילוואל &nbsp;•&nbsp; מכללת קיי תשפ"ז
+                </p>
+
+                <p class="text-base sm:text-lg text-stone-200/95 leading-relaxed max-w-3xl mx-auto mb-10 font-light">
+                    מצגת היא בסיס מצוין, אבל כשהתלמידים רק מאזינים לשקופיות – הלמידה נשארת פאסיבית. 
+                    כאן תמצאו <strong>7 כלי בינה מלאכותית וטכנולוגיה חינוכית</strong> שניתן לשלב לצד המצגת שלכם: 
+                    עם מדריכים מעשיים, קישורים ישירים, דוגמאות מהעולם של <strong>יוון ורומא העתיקה</strong> ופרומפטים מוכנים להעתקה.
+                </p>
+
+                <!-- כפתורי הנעה לפעולה -->
+                <div class="flex flex-wrap items-center justify-center gap-4">
+                    <a href="#tools-section" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-[#e6cfb2] hover:bg-[#dcc09c] text-[#26373e] font-extrabold text-base shadow-md hover:-translate-y-0.5 transition-all">
+                        <span>לחקור את 7 הכלים</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                        </svg>
+                    </a>
+                    <a href="#compass-section" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-stone-100 font-bold text-base border border-white/25 backdrop-blur-sm transition-all">
+                        <span>🧭 איזה כלי מתאים למטלה שלי?</span>
+                    </a>
+                </div>
+
+                <!-- נתונים קצרים בתחתית ההירו -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 mt-14 pt-8 border-t border-white/15">
+                    <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-[#ebd6b7]">7</div>
+                        <div class="text-xs sm:text-sm text-stone-200 mt-1">כלי AI ויצירה נבחרים</div>
+                    </div>
+                    <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-[#bed8d2]">100%</div>
+                        <div class="text-xs sm:text-sm text-stone-200 mt-1">דוגמאות מיוון ורומא</div>
+                    </div>
+                    <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-[#e4c4b8]">מוכן</div>
+                        <div class="text-xs sm:text-sm text-stone-200 mt-1">פרומפטים להעתקה מהירה</div>
+                    </div>
+                    <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-[#c9dbc5]">פעיל</div>
+                        <div class="text-xs sm:text-sm text-stone-200 mt-1">מעבר מלומד צופה ללומד חוקר</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== מדוע לשדרג מצגת? השוואה פדגוגית ==================== -->
+    <section id="why-active" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-[#e9f0ee] text-[#3d5c57] font-bold text-xs tracking-wide mb-3">הרציונל הפדגוגי</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-800 mb-4">למה להוסיף כלי אינטראקטיבי לצד המצגת?</h2>
+            <p class="text-slate-600 text-base sm:text-lg">
+                הוראת היסטוריה במיטבה אינה העברת רשימת תאריכים וקרבות, אלא פיתוח חשיבה ביקורתית, אמפתיה היסטורית והבנת תהליכים. ראו את ההבדל:
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            <!-- צד א': מצגת פאסיבית בלבד -->
+            <div class="bg-[#fdfcfa] rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-soft relative overflow-hidden">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-stone-100 text-stone-500 flex items-center justify-center text-2xl">😴</div>
+                    <div>
+                        <h3 class="text-xl font-extrabold text-slate-800">מצגת מסורתית בלבד</h3>
+                        <p class="text-sm text-slate-500">תקשורת חד-כיוונית (מורה מדבר ← תלמיד מקשיב)</p>
+                    </div>
+                </div>
+                <ul class="space-y-4 text-slate-600 text-sm sm:text-base">
+                    <li class="flex items-start gap-3">
+                        <span class="mt-1 w-5 h-5 rounded-full bg-[#f3e4e1] text-[#9a635a] flex items-center justify-center text-xs font-bold shrink-0">✕</span>
+                        <span><strong>לומדים פאסיביים:</strong> הקשב צונח לאחר כ-10 דקות של צפייה רצופה בשקופיות טקסט.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="mt-1 w-5 h-5 rounded-full bg-[#f3e4e1] text-[#9a635a] flex items-center justify-center text-xs font-bold shrink-0">✕</span>
+                        <span><strong>קצב אחיד לכולם:</strong> כל התלמידים נאלצים להתקדם בקצב של השקף הנוכחי ללא מקום לחקר עצמי.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="mt-1 w-5 h-5 rounded-full bg-[#f3e4e1] text-[#9a635a] flex items-center justify-center text-xs font-bold shrink-0">✕</span>
+                        <span><strong>ריחוק מהעבר:</strong> יוון ורומא נתפסות כ"חומר למבחן" מנותק מהחיים ולא כדילמות אנושיות אמיתיות.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="mt-1 w-5 h-5 rounded-full bg-[#f3e4e1] text-[#9a635a] flex items-center justify-center text-xs font-bold shrink-0">✕</span>
+                        <span><strong>שינון שטחי:</strong> קושי להבחין האם התלמידים באמת הבינו את הקשר בין סיבה לתוצאה בזמן אמת.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- צד ב': מצגת + כלי AI אינטראקטיבי -->
+            <div class="bg-gradient-to-br from-[#426369] via-[#4c7170] to-[#5d8078] rounded-3xl p-6 sm:p-8 text-stone-50 shadow-glow relative overflow-hidden">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-white/15 text-white flex items-center justify-center text-2xl backdrop-blur-sm">🚀</div>
+                    <div>
+                        <h3 class="text-xl font-extrabold text-white">מצגת + כלי למידה פעילה ב-AI</h3>
+                        <p class="text-sm text-[#d6e7e3]">למידה חווייתית, רב-חושית ומשתפת</p>
+                    </div>
+                </div>
+                <ul class="space-y-4 text-stone-100 text-sm sm:text-base">
+                    <li class="flex items-start gap-3">
+                        <span class="mt-1 w-5 h-5 rounded-full bg-[#d3e8d8] text-[#28473c] flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                        <span><strong>מעורבות של 100% מהכיתה:</strong> משחקים, סקרים חיים וכרטיסיות מפעילים כל תלמיד ותלמידה.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="mt-1 w-5 h-5 rounded-full bg-[#d3e8d8] text-[#28473c] flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                        <span><strong>אמפתיה היסטורית חיה:</strong> אווטארים מדברים וסימולציות קבלת החלטות מכניסים את התלמידים לנעלי העבר.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="mt-1 w-5 h-5 rounded-full bg-[#d3e8d8] text-[#28473c] flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                        <span><strong>ריבוי ערוצי למידה (דיפרנציאציה):</strong> פודקסטים, שירים, קומיקס ואתרים מנגישים היסטוריה לסגנונות למידה שונים.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="mt-1 w-5 h-5 rounded-full bg-[#d3e8d8] text-[#28473c] flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                        <span><strong>חשיבה מסדר גבוה:</strong> משוב מיידי, ניתוח מקורות, נימוק עמדות ושליפה פעילה (Retrieval Practice).</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== קטלוג 7 הכלים המרכזי ==================== -->
+    <section id="tools-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div>
+                <span class="inline-block px-3.5 py-1 rounded-full bg-[#f3eadf] text-[#7a5c3e] font-bold text-xs tracking-wide mb-3">ארגז הכלים המלא</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-800">7 דרכים יצירתיות להציג את מטלת הסיכום</h2>
+                <p class="text-slate-600 mt-2 max-w-2xl">
+                    בכל כרטיס כלי תוכלו לעבור בין 4 הלשוניות: <strong>מה עושים וערך מוסף</strong>, <strong>מדריך למשתמש</strong>, <strong>דוגמה והפעלה ביוון ורומא</strong>, ו<strong>פרומפט מוכן להעתקה</strong>.
+                </p>
+            </div>
+
+            <!-- כפתורי סינון לפי קטגוריה -->
+            <div class="flex flex-wrap gap-2 no-print" id="filterButtons" role="group" aria-label="סינון כלים">
+                <button onclick="filterTools('all')" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-bold bg-[#3e5b63] text-white shadow-sm transition-all cursor-pointer">
+                    הכל (7)
+                </button>
+                <button onclick="filterTools('games')" data-filter="games" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-600 border border-stone-200 hover:border-[#68877d] transition-all cursor-pointer">
+                    🎮 משחקים ואינטראקציה
+                </button>
+                <button onclick="filterTools('media')" data-filter="media" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-600 border border-stone-200 hover:border-[#68877d] transition-all cursor-pointer">
+                    🎙️ אודיו, וידאו ושיר
+                </button>
+                <button onclick="filterTools('study')" data-filter="study" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-600 border border-stone-200 hover:border-[#68877d] transition-all cursor-pointer">
+                    📚 אתרים, שיעור וחקר
+                </button>
+            </div>
+        </div>
+
+        <!-- קונטיינר דינמי שבו JS מרנדר את כל 7 הכלים בצורה נקייה ואחידה -->
+        <div id="toolsGrid" class="space-y-8">
+            <!-- התוכן מוזרק באמצעות JavaScript בעת טעינת הדף -->
+        </div>
+    </section>
+
+    <!-- ==================== מצפן אינטראקטיבי לבחירת כלי ==================== -->
+    <section id="compass-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 no-print">
+        <div class="bg-gradient-to-br from-[#344a54] via-[#3e5960] to-[#4d6b66] rounded-3xl p-6 sm:p-10 lg:p-12 text-stone-50 shadow-lg relative overflow-hidden">
+            <div class="absolute inset-0 classical-pattern opacity-20 pointer-events-none"></div>
+            
+            <div class="relative z-10">
+                <div class="max-w-3xl mb-8">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-[#e6cfb2]/20 text-[#f0dec6] border border-[#e6cfb2]/30 font-bold text-xs mb-3">
+                        🧭 עוזר בחירה למטלת הסיכום
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold mb-3">מתלבטים באיזה כלי לבחור? נמליץ לכם!</h2>
+                    <p class="text-stone-200 text-sm sm:text-base">
+                        בחרו את הנושא שלכם ביוון ורומא העתיקה ואת המטרה הפדגוגית שלכם בכיתה – וקבלו המלצה מותאמת אישית עם רעיון להפעלה ופרומפט מיידי.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- בחירת נושא ומטרה -->
+                    <div class="lg:col-span-6 space-y-5 bg-white/10 backdrop-blur-md rounded-2xl p-5 sm:p-6 border border-white/15">
+                        <div>
+                            <label for="topicSelect" class="block text-sm font-bold text-[#f0dec6] mb-2">1. מה הנושא שלכם ביוון ורומא העתיקה?</label>
+                            <select id="topicSelect" onchange="updateRecommendation()" class="w-full rounded-xl bg-[#273840]/90 border border-white/20 text-stone-50 px-4 py-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-[#e6cfb2] cursor-pointer">
+                                <option value="athens_sparta">הפוליס היוונית: הדמוקרטיה באתונה מול ספרטה</option>
+                                <option value="mythology">המיתולוגיה היוונית והרומית, אלים ותרבות</option>
+                                <option value="alexander">אלכסנדר מוקדון והתקופה ההלניסטית</option>
+                                <option value="republic">הרפובליקה הרומית, יוליוס קיסר ועליית הקיסרות</option>
+                                <option value="pompeii">חיי היומיום ברומא העתיקה ופומפיי</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="goalSelect" class="block text-sm font-bold text-[#c7e0db] mb-2">2. מה תרצו שיקרה בכיתה בזמן ההצגה?</label>
+                            <select id="goalSelect" onchange="updateRecommendation()" class="w-full rounded-xl bg-[#273840]/90 border border-white/20 text-stone-50 px-4 py-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-[#c7e0db] cursor-pointer">
+                                <option value="empathy">ליצור פתיחה דרמטית ואמפתיה לדמות היסטורית</option>
+                                <option value="play">להפעיל את הכיתה במשחק החלטות או תחרות</option>
+                                <option value="debate">לעורר דיון חי, סקרים והשתתפות של כולם מהנייד</option>
+                                <option value="memory">לגרום לתלמידים לזכור מושגים באמצעות מוזיקה וכיף</option>
+                                <option value="explore">ליצור מרחב חקר עשיר (מוזיאון או תחנות מקורות)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- כרטיס ההמלצה הדינמי -->
+                    <div id="recommendationBox" class="lg:col-span-6 bg-[#fdfcfa] text-slate-800 rounded-2xl p-6 shadow-md border-2 border-[#e0d2be] transition-all">
+                        <!-- מוזרק דינמית ע"י JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== הדגמה חיה: כרטיסיות תרגול (בהשראת NotebookLM) ==================== -->
+    <section id="flashcard-demo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="bg-[#fdfcfa] rounded-3xl p-6 sm:p-10 border border-stone-200 shadow-soft">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                <div>
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-[#edf3f1] text-[#3e615a] font-bold text-xs mb-2">✨ טעימה חיה מלמידה פעילה</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-800">איך נראות כרטיסיות שאלות ותשובות להיסטוריה?</h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-1">לחצו על כל כרטיסייה כדי להפוך אותה ולגלות את התשובה (דוגמה לתוצר שניתן להפיק בקלות ב-NotebookLM או בג'ימיני קאנבס).</p>
+                </div>
+                <button onclick="resetAllFlashcards()" class="self-start md:self-center px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-700 text-sm font-bold transition-colors cursor-pointer">
+                    🔄 אפס את כל הכרטיסיות
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- כרטיסייה 1 -->
+                <div class="flip-card h-56 cursor-pointer group" onclick="this.classList.toggle('flipped')" role="button" tabindex="0" aria-label="כרטיסייה 1: אוסטרקיזם">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front rounded-2xl p-6 bg-gradient-to-br from-[#527082] to-[#68889b] text-stone-50 flex flex-col justify-between shadow-sm group-hover:shadow-md transition-shadow">
+                            <div class="flex items-center justify-between text-xs font-bold text-[#d7e5ed]">
+                                <span>🏛️ יוון העתיקה</span>
+                                <span>לחצו להיפוך ↻</span>
+                            </div>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-center leading-snug">
+                                מה היה "אוסטרקיזם" (הגליה בחרסים) בדמוקרטיה האתונאית?
+                            </h3>
+                            <div class="text-center text-xs text-[#d7e5ed]">מושג מפתח במשטר האתונאי</div>
+                        </div>
+                        <div class="flip-card-back rounded-2xl p-6 bg-[#f2f6f8] border-2 border-[#a8c0cf] text-slate-800 flex flex-col justify-between shadow-sm">
+                            <div class="text-xs font-extrabold text-[#3d5a6c]">✓ התשובה ההיסטורית:</div>
+                            <p class="text-sm leading-relaxed">
+                                הליך הצבעה שנתי שבו אזרחי אתונה חרטו על שברי חרס (אוסטרקה) שם של פוליטיקאי שחששו כי יצבור כוח רב מדי ויהפוך לטיראן. מי שקיבל מעל 6,000 קולות הוגלה מהעיר ל-10 שנים ללא פגיעה ברכושו.
+                            </p>
+                            <div class="text-xs text-slate-500 font-medium">שאלת המשך לכיתה: האם זה מגן על הדמוקרטיה או פוגע בה?</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- כרטיסייה 2 -->
+                <div class="flip-card h-56 cursor-pointer group" onclick="this.classList.toggle('flipped')" role="button" tabindex="0" aria-label="כרטיסייה 2: חציית הרוביקון">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front rounded-2xl p-6 bg-gradient-to-br from-[#9a6b5c] to-[#b08374] text-stone-50 flex flex-col justify-between shadow-sm group-hover:shadow-md transition-shadow">
+                            <div class="flex items-center justify-between text-xs font-bold text-[#f2e2dc]">
+                                <span>🦅 רומא העתיקה</span>
+                                <span>לחצו להיפוך ↻</span>
+                            </div>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-center leading-snug">
+                                מדוע חציית נהר הרוביקון ע"י יוליוס קיסר (49 לפנה"ס) נחשבת לנקודת אל-חזור?
+                            </h3>
+                            <div class="text-center text-xs text-[#f2e2dc]">"הפור נפל" (Alea iacta est)</div>
+                        </div>
+                        <div class="flip-card-back rounded-2xl p-6 bg-[#faf4f1] border-2 border-[#d4b2a7] text-slate-800 flex flex-col justify-between shadow-sm">
+                            <div class="text-xs font-extrabold text-[#7d4e40]">✓ התשובה ההיסטורית:</div>
+                            <p class="text-sm leading-relaxed">
+                                החוק הרומי אסר על מצביאים להיכנס עם צבא חמוש לתחומי איטליה. חציית הנהר הקטן בראש הלגיון ה-13 הייתה למעשה הכרזת מלחמת אזרחים נגד הסנאט, שהובילה בסופו של דבר לקריסת הרפובליקה.
+                            </p>
+                            <div class="text-xs text-slate-500 font-medium">שאלת המשך לכיתה: מה הייתה האלטרנטיבה של קיסר?</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- כרטיסייה 3 -->
+                <div class="flip-card h-56 cursor-pointer group" onclick="this.classList.toggle('flipped')" role="button" tabindex="0" aria-label="כרטיסייה 3: השוואת משטרים">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front rounded-2xl p-6 bg-gradient-to-br from-[#597a6b] to-[#709182] text-stone-50 flex flex-col justify-between shadow-sm group-hover:shadow-md transition-shadow">
+                            <div class="flex items-center justify-between text-xs font-bold text-[#dcebe3]">
+                                <span>⚖️ מבט השוואתי</span>
+                                <span>לחצו להיפוך ↻</span>
+                            </div>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-center leading-snug">
+                                מה ההבדל המרכזי בין "דמוקרטיה ישירה" באתונה ל"רפובליקה" ברומא?
+                            </h3>
+                            <div class="text-center text-xs text-[#dcebe3]">ממשל ואזרחות בעולם העתיק</div>
+                        </div>
+                        <div class="flip-card-back rounded-2xl p-6 bg-[#f2f7f4] border-2 border-[#abc4b8] text-slate-800 flex flex-col justify-between shadow-sm">
+                            <div class="text-xs font-extrabold text-[#3f5e50]">✓ התשובה ההיסטורית:</div>
+                            <p class="text-sm leading-relaxed">
+                                באתונה האזרחים התכנסו והצביעו בעצמם ישירות על חוקים באספת העם (האקלסיה). ברומא התקיים משטר מעורב עם נציגים נבחרים (קונסולים, טריבונים) וגוף אריסטוקרטי רב-עוצמה (הסנאט) שאיזנו זה את זה.
+                            </p>
+                            <div class="text-xs text-slate-500 font-medium">שאלת המשך לכיתה: את מי החריגו שני המשטרים?</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== צ'קליסט קצר להצלחה במטלת הסיכום ==================== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="bg-gradient-to-l from-[#f5efe6] via-[#faf8f4] to-[#eef4f2] rounded-3xl p-6 sm:p-8 border border-[#e3d9ca] shadow-soft">
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-800 mb-6 flex items-center gap-3">
+                <span>🎯</span>
+                <span>4 כללי זהב לשילוב הכלים במטלת הסיכום שלכם</span>
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="bg-[#fdfcfa] rounded-2xl p-5 border border-stone-200/70 shadow-sm">
+                    <div class="text-2xl mb-2">🔍</div>
+                    <h3 class="font-extrabold text-slate-800 mb-1.5">בדיקת אמינות היסטורית</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">בינה מלאכותית עלולה לערבב תקופות (למשל לשים קיסר רומי ביוון הקלאסית). אתם ההיסטוריונים – בדקו כל עובדה ותאריך!</p>
+                </div>
+                <div class="bg-[#fdfcfa] rounded-2xl p-5 border border-stone-200/70 shadow-sm">
+                    <div class="text-2xl mb-2">⏱️</div>
+                    <h3 class="font-extrabold text-slate-800 mb-1.5">מינון נכון לצד המצגת</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">אין צורך להשתמש בכל 7 הכלים בבת אחת. בחרו 1–2 כלים שמשרתים בצורה הטובה ביותר את המטרה הפדגוגית של השיעור שלכם.</p>
+                </div>
+                <div class="bg-[#fdfcfa] rounded-2xl p-5 border border-stone-200/70 shadow-sm">
+                    <div class="text-2xl mb-2">💬</div>
+                    <h3 class="font-extrabold text-slate-800 mb-1.5">שיח המשך (Debriefing)</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">הכלי הוא לא סוף הפעילות אלא ההתחלה! אחרי השיר, האווטאר או המשחק – הקדישו 3 דקות לשאלת חשיבה ביקורתית בכיתה.</p>
+                </div>
+                <div class="bg-[#fdfcfa] rounded-2xl p-5 border border-stone-200/70 shadow-sm">
+                    <div class="text-2xl mb-2">📱</div>
+                    <h3 class="font-extrabold text-slate-800 mb-1.5">בדיקה טכנית מראש</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">ודאו שיש קישור מקוצר או QR לכיתה, בדקו את הסאונד לשירים/אווטארים, ושמרו גיבוי למקרה שהרשת בכיתה איטית.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== פוטר (Footer) ==================== -->
+    <footer class="bg-[#2c3e47] text-stone-300 mt-12 border-t border-[#3b505a]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl">🏛️</span>
+                <div>
+                    <div class="font-bold text-stone-100">כלים אינטראקטיביים להצגת נושא לימודי</div>
+                    <div class="text-xs text-stone-300/80">זהבית סילוואל • מכללת קיי תשפ"ז • הוראת היסטוריה – יוון ורומא העתיקה</div>
+                </div>
+            </div>
+            <div class="text-xs text-stone-300/80 text-center sm:text-left">
+                בהצלחה רבה במטלת הסיכום! ✨
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== הודעת טוסט להעתקה (ללא alert) ==================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="flex items-center gap-2.5 bg-[#2c3e47] text-stone-50 px-5 py-3 rounded-2xl shadow-xl border border-[#49636e] text-sm font-bold">
+            <span class="text-[#b6dec3] text-base">✓</span>
+            <span id="toastMessage">הפרומפט הועתק ללוח!</span>
+        </div>
+    </div>
+
+    <!-- ==================== לוגיקת JavaScript מלאה ==================== -->
+    <script>
+        // =========================================================================
+        // מאגר הנתונים המלא של 7 הכלים (כולל מדריכים, קישורים, דוגמאות ופרומפטים)
+        // =========================================================================
+        const toolsData = [
+            {
+                id: 'gemini-canvas',
+                number: '01',
+                category: 'games',
+                categoryLabel: 'משחקים ואינטראקציה',
+                name: 'Gemini Canvas (ג\'ימיני קאנבס)',
+                subtitle: 'בניית משחקים אינטראקטיביים וסימולציות ללא ידע בתכנות',
+                icon: '🎮',
+                gradient: 'from-[#4c6b82] to-[#63849c]',
+                accentBg: 'bg-[#f1f5f8]',
+                accentBorder: 'border-[#cddce6]',
+                accentText: 'text-[#395569]',
+                badgeBg: 'bg-[#e3edf4] text-[#395569]',
+                links: [
+                    { label: 'פתיחת Gemini', url: 'https://gemini.google.com/' }
+                ],
+                whatItDoes: 'Canvas היא סביבת עבודה חכמה בתוך ג\'ימיני שמאפשרת לכתוב, לערוך ולבנות קוד ואפליקציות חינוכיות בזמן אמת – עם תצוגה מקדימה חיה בצד המסך. תוך דקות בודדות ניתן ליצור משחקי טריוויה, סימולציות קבלת החלטות ("בחר את ההרפתקה שלך"), משחקי מיון מושגים וחדרי בריחה היסטוריים שניתנים לשיתוף בקישור ישיר לתלמידים.',
+                pedagogicalValue: 'במקום לקרוא משקופית "מה היו עקרונות הדמוקרטיה האתונאית", התלמידים הופכים בעצמם למקבלי החלטות וחווים על בשרם את הדילמות, הסיכונים והמחירים של כל החלטה. הלמידה הופכת מתצפית פאסיבית להתנסות חווייתית שמפתחת חשיבה סיבתית (סיבה ותוצאה).',
+                steps: [
+                    'נכנסים ל-Gemini ומתחברים עם חשבון גוגל.',
+                    'לוחצים מתחת לתיבת הכתיבה על האפשרות "Canvas" (או "קאנבס") כדי לפתוח את מצב היצירה האינטראקטיבי.',
+                    'כותבים הנחיה (פרומפט) מפורטת בעברית: מגדירים את סוג המשחק, שכבת הגיל, הנושא ביוון/רומא, והבקשה שהמשחק יהיה בעברית, מעוצב וידידותי לטלפון.',
+                    'בוחנים את המשחק שנוצר בחלון התצוגה המקדימה (Preview) שמימין. רוצים לשנות צבעים, להוסיף רמת קושי או לתקן עובדה היסטורית? פשוט מבקשים מג\'ימיני בצ\'אט והוא מעדכן מיד.',
+                    'לוחצים על כפתור "שיתוף" (Share) כדי לקבל קישור ישיר למשחק, שאותו ניתן להטמיע כ-QR בתוך המצגת או לשלוח בקבוצת הכיתה.'
+                ],
+                exampleTitle: 'סימולציית "אזרח באספת העם (האקלסיה) באתונה – המאה ה-5 לפנה"ס"',
+                exampleDesc: 'משחק קבלת החלטות אינטראקטיבי שבו התלמידים נכנסים לנעלי אזרח אתונאי בתקופת פריקלס. בכל תור מוצגת דילמה היסטורית אמיתית (האם להשקיע את הכסף ממכרות לאוריון בבניית צי מלחמה? האם לתמוך בהגליית מצביא פופולרי באוסטרקיזם? האם לצאת למלחמה מול ספרטה?). לכל בחירה יש השפעה על 3 מדדים: "חוסן הדמוקרטיה", "ביטחון העיר" ו"אוצר הפוליס".',
+                classroomActivity: 'הפעלה בכיתה (8 דקות): מציגים את הסימולציה על המסך המרכזי ומחלקים את הכיתה ל"סיעות" באספת העם. בכל דילמה נציגי הסיעות מנמקים בקצרה, הכיתה מצביעה בהרמת יד, ומזינים את הבחירה למשחק. בסיום דנים בשאלה: "את מי השארנו מחוץ להצבעה באתונה (נשים, עבדים וגרים) ואיך זה משנה את דעתנו על הדמוקרטיה העתיקה?"',
+                prompt: 'צור עבורי משחק אינטראקטיבי בעברית (קובץ HTML יחיד, צבעוני ומותאם לנייד) בשם "יום באספת העם באתונה". התלמידים הם תלמידי תיכון בהיסטוריה. הם מגלמים אזרח אתונאי במאה ה-5 לפנה"ס וצריכים להכריע ב-5 דילמות היסטוריות אמיתיות (למשל: אוסטרקיזם, בניית הצי, ברית דלוס, בניית הפרתנון, יחסים עם ספרטה). הצג מדדים ויזואליים של "ביטחון אתונה", "אוצר הפוליס" ו"חוזק הדמוקרטיה". לאחר כל בחירה הצג משוב היסטורי קצר ומדויק, ובסיום סיכום אישי של סגנון המנהיגות שלהם.'
+            },
+            {
+                id: 'google-sites-gemini',
+                number: '02',
+                category: 'study',
+                categoryLabel: 'אתרים, שיעור וחקר',
+                name: 'Google Sites + Gemini (גוגל סייטס עם ג\'ימיני)',
+                subtitle: 'הקמת אתר תוכן, מוזיאון וירטואלי או מרחב חקר היסטורי',
+                icon: '🏛️',
+                gradient: 'from-[#507368] to-[#688c80]',
+                accentBg: 'bg-[#f1f6f4]',
+                accentBorder: 'border-[#cde0d9]',
+                accentText: 'text-[#3b5c51]',
+                badgeBg: 'bg-[#e2eee9] text-[#3b5c51]',
+                links: [
+                    { label: 'פתיחת Google Sites', url: 'https://sites.google.com/' },
+                    { label: 'פתיחת Gemini', url: 'https://gemini.google.com/' }
+                ],
+                whatItDoes: 'Google Sites מאפשר לבנות אתר אינטרנט מרשים ומסודר בגרירה פשוטה (ללא קוד) ובחינם. השילוב עם Gemini הופך אותו לתחנת כוח פדגוגית: ג\'ימיני מתכנן את מבנה הדפים, כותב טקסטים מותאמי גיל ומעבד מקורות היסטוריים, ואף מאפשר להטמיע באתר (דרך כפתור Embed) משחקונים אינטראקטיביים או צירים שנוצרו ב-Gemini Canvas!',
+                pedagogicalValue: 'מצגת כופה מסלול ליניארי אחד (משקף 1 לשקף 10 בקצב המרצה). אתר מעביר את השליטה ללומד: התלמידים משוטטים בחופשיות בין "אולמות", מעמיקים בנושא שמסקרן אותם, משווים מקורות ראשוניים ועובדים כחוקרים עצמאיים – והאתר נשאר עבורם כסיכום חי גם אחרי השיעור.',
+                steps: [
+                    'פותחים את Gemini ומבקשים ממנו לתכנן מפת אתר (4–5 דפים), כותרות מושכות, טקסטים קצרים ושאלות חקר לנושא שבחרתם.',
+                    'נכנסים ל-sites.google.com, לוחצים על "אתר ריק" (Blank Site) ומעצבים את הכותרת הראשית והערכת נושא (Theme) בצבעים מתאימים.',
+                    'מוסיפים דפים בלשונית "דפים" (Pages) לפי המבנה שג\'ימיני הציע – למשל: דף פתיחה, גלריית מוצגים, מקורות ראשוניים ומשימת סיכום.',
+                    'משלבים מדיה מגוונת: תמונות, סרטוני YouTube, מפות גוגל של אתרים ארכיאולוגיים, ואפילו מטמיעים קוד משחק מ-Gemini Canvas באמצעות כפתור "הטמעה" (Embed).',
+                    'לוחצים על "פרסום" (Publish), מגדירים הרשאת צפייה לכל מי שיש לו קישור, ומשתפים את האתר עם הכיתה.'
+                ],
+                exampleTitle: 'המוזיאון הווירטואלי: "יום בחיי פומפיי ורומא העתיקה"',
+                exampleDesc: 'אתר המעוצב כמוזיאון עם 4 אולמות תצוגה: (1) הפורום הרומי – פוליטיקה ומסחר, (2) הבית הרומי (Domus מול Insulae – עשירים מול עניים), (3) תרבות הפנאי – הקולוסיאום ובתי המרחץ, (4) מקורות ראשוניים – מכתבי פליניוס הצעיר על התפרצות הווזוב. בתחתית הדף מוטמע חידון קטן.',
+                classroomActivity: 'הפעלה בכיתה – "בלשים במוזיאון" (10 דקות): מחלקים לכיתה 4 שאלות חקר ("איך ידעו להבדיל בין פטריקי לפלבאי לפי הבית?", "איזה תפקיד פוליטי מילא הקולוסיאום?"). התלמידים נכנסים בזוגות לאתר מהטלפונים, חוקרים את האולמות ואוספים ראיות לתשובה.',
+                prompt: 'אני סטודנט/ית להוראת היסטוריה ובונה אתר ב-Google Sites לתלמידי חטיבת ביניים בנושא "חיי היומיום ברומא העתיקה ובפומפיי". תכנן עבורי מבנה של 4 דפים לאתר. לכל דף כתוב: כותרת מסקרנת, פסקת מידע קצרה וברורה (עד 100 מילים), קטע מקור היסטורי קצר ומעובד (או דמות מספרת), ושאלת חשיבה אחת לתלמידים. הצע גם איזו תמונה או מפה כדאי לשלב בכל דף.'
+            },
+            {
+                id: 'claude-artifacts',
+                number: '03',
+                category: 'games',
+                categoryLabel: 'משחקים ואינטראקציה',
+                name: 'Claude Artifacts (קלוד ארטיפקטס)',
+                subtitle: 'יצירת משחקי אסטרטגיה, צירי זמן אינטראקטיביים וגרפיקה חינוכית',
+                icon: '🧩',
+                gradient: 'from-[#9c7853] to-[#b38e68]',
+                accentBg: 'bg-[#faf6f0]',
+                accentBorder: 'border-[#e6d6c3]',
+                accentText: 'text-[#755739]',
+                badgeBg: 'bg-[#f2e8da] text-[#755739]',
+                links: [
+                    { label: 'פתיחת Claude', url: 'https://claude.ai/' }
+                ],
+                whatItDoes: 'תכונת Artifacts ב-Claude יוצרת בלחיצה אפליקציות אינטראקטיביות מעוצבות להפליא בחלון נפרד: צירי זמן עם גרירה ומיון, מפות סכמטיות לחיצות (SVG), משחקי התאמת זוגות, קלפי זיכרון ומחשבונים היסטוריים. קלוד בולט במיוחד בדיוק העיצובי, בחוויית המשתמש המלוטשת וביכולת לבנות מכניקות משחק מתוחכמות.',
+                pedagogicalValue: 'בהיסטוריה, תלמידים מתקשים לעיתים לחבר בין אירועים ולהבין רצף כרונולוגי או הקבלות תרבותיות. משחק אינטראקטיבי עם משוב מיידי מאפשר "למידה דרך ניסוי וטעייה" בסביבה בטוחה: התלמיד מנסה למקם אירוע, טועה, קורא רמז היסטורי ומתקן – וכך המידע נחרט עמוק בהרבה מאשר צפייה בטבלה קפואה בשקופית.',
+                steps: [
+                    'נכנסים ל-claude.ai ומוודאים שפיצ\'ר ה-Artifacts פעיל (פועל כברירת מחדל בשיחות).',
+                    'מבקשים מקלוד ליצור משחק אינטראקטיבי מוגדר היטב (למשל: משחק סידור אירועים על ציר זמן או משחק התאמה בין אלים יווניים לרומיים) ומדגישים: "כתוב הכל בעברית מלאה עם כיווניות RTL".',
+                    'משחקים בתוצר שמופיע בחלון ה-Artifact בצד. אם כפתור צפוף מדי או טקסט לא מדויק היסטורית – מבקשים מקלוד לתקן ישירות.',
+                    'לוחצים על כפתור "Publish" (פרסם) בתחתית חלון ה-Artifact כדי לקבל קישור ציבורי שאפשר לשלוח לסטודנטים/תלמידים או להפעיל מהמחשב בכיתה.'
+                ],
+                exampleTitle: 'משחק "סדרו את נפילת הרפובליקה" (ציר זמן אינטראקטיבי) או "אולימפוס מול קפיטוליום"',
+                exampleDesc: 'שני רעיונות מנצחים: (א) אתגר ציר זמן שבו התלמידים צריכים לסדר 7 אירועים מרכזיים ברומא (מייסוד הרפובליקה, המלחמות הפוניות, רפורמות האחים גרקכוס, מרד ספרטקוס, חציית הרוביקון, רצח קיסר ועליית אוגוסטוס) ולקבל הסבר איך כל אירוע הוביל לבא אחריו. (ב) משחק קלפי התאמה בין אלים יווניים, מקביליהם הרומיים והסמלים שלהם.',
+                classroomActivity: 'הפעלה בכיתה – "אתגר הכרונולוגיה" (7 דקות): התלמידים עובדים בזוגות ומנסים להשלים את ציר הזמן במינימום טעויות. לאחר מכן המורה שואלת: "איזה אירוע אחד על הציר הוא לדעתכם נקודת המפנה האמיתית שבה הרפובליקה כבר לא יכלה לחזור אחורה? נמקו!"',
+                prompt: 'בנה עבורי Artifact אינטראקטיבי בעברית (RTL) ומעוצב בסגנון רומא העתיקה: משחק "ציר הזמן של קריסת הרפובליקה הרומית". הצג 6 כרטיסי אירועים מעורבבים (ללא תאריך גלוי): המלחמה הפונית השנייה (חניבעל), רפורמות האחים גרקכוס, מרד העבדים של ספרטקוס, הקמת הטריאומוויראט הראשון, חציית הרוביקון ע"י קיסר, והכתרת אוגוסטוס לקיסר. התלמיד מסדר אותם מהמוקדם למאוחר ולוחץ "בדיקה". לכל אירוע הצג לאחר הבדיקה את התאריך המדויק ומשפט קצר שמסביר את הקשר הסיבתי שלו לנפילת הרפובליקה, כולל מד ניקוד.'
+            },
+            {
+                id: 'avatars-studio-hedra-did',
+                number: '04',
+                category: 'media',
+                categoryLabel: 'אודיו, וידאו ושיר',
+                name: 'אווטארים מדברים: הסטודיו של גוגל + Hedra / D-ID',
+                subtitle: 'החייאת דמויות היסטוריות למונולוג חי או "ראיון מהעבר"',
+                icon: '🗣️',
+                gradient: 'from-[#94626a] to-[#ab7a82]',
+                accentBg: 'bg-[#faf3f4]',
+                accentBorder: 'border-[#e6ced1]',
+                accentText: 'text-[#73464d]',
+                badgeBg: 'bg-[#f2e3e5] text-[#73464d]',
+                links: [
+                    { label: 'Google AI Studio', url: 'https://aistudio.google.com/' },
+                    { label: 'Hedra (הידרה)', url: 'https://www.hedra.com/' },
+                    { label: 'D-ID', url: 'https://www.d-id.com/' }
+                ],
+                whatItDoes: 'שילוב יצירתי בין הסטודיו של גוגל (Google AI Studio – לכתיבת תסריט בגוף ראשון, יצירת פורטרט היסטורי ריאליסטי והפקת אודיו/קריינות) לבין כלי הנפשת הדמויות Hedra או D-ID. התוצאה: סרטון וידאו מרשים שבו פסל עתיק או דמות היסטורית "מתעוררים לחיים", מזיזים את השפתיים וההבעות בסנכרון מלא ופונים ישירות לתלמידים בכיתה!',
+                pedagogicalValue: 'אחד האתגרים הגדולים בהוראת היסטוריה הוא פיתוח "אמפתיה היסטורית" – ההבנה שאנשים בעבר חיו, פחדו, חלמו והתלבטו בדיוק כמונו. סרטון בן 45 שניות שבו יוליוס קיסר או סוקרטס מביטים לתלמידים בעיניים ומציגים את הצד שלהם, לוכד 100% קשב בפתיחת השיעור ומצית דיון ביקורתי חי.',
+                steps: [
+                    'שלב 1 – תסריט ותמונה בסטודיו של גוגל (או בג\'ימיני): נכנסים ל-Google AI Studio. מבקשים ליצור תסריט מונולוג קצר (40–60 שניות) בגוף ראשון של הדמות, ומייצרים תמונת פורטרט קדמית וברורה של הדמות (מבט ישיר למצלמה, תאורה טובה).',
+                    'שלב 2 – יצירת הקול: מקליטים את עצמכם קוראים את הטקסט בדרמטיות (בטלפון או במחשב) כדי לשלוט באינטונציה העברית, או מפיקים קריינות AI ב-Google AI Studio / D-ID.',
+                    'שלב 3 – הנפשת האווטאר ב-Hedra או D-ID: נרשמים חינם (גרסת התנסות), מעלים את תמונת הפורטרט ומעלים את קובץ השמע (או מדביקים את הטקסט ב-D-ID ובוחרים קול בעברית).',
+                    'שלב 4 – יצירה ושילוב: לוחצים Generate, מורידים את סרטון ה-MP4 ומשלבים אותו בתוך שקופית הפתיחה או שקופית הדילמה במצגת שלכם.'
+                ],
+                exampleTitle: '"אני יוליוס קיסר – ואני עומד על גדת הרוביקון" / "מונולוג של אספסיה מאתונה"',
+                exampleDesc: 'דמיינו שבשקופית השנייה של המצגת שלכם, פורטרט ריאליסטי של יוליוס קיסר מתעורר לחיים ופונה לכיתה: "שלום לתלמידים מהעתיד! הסנאט ברומא דורש ממני לפרק את הצבא ולחזור כאזרח פשוט למשפט פוליטי. הלגיון שלי נאמן לי. אם אחצה את הנהר הזה – תפרוץ מלחמת אזרחים. מה אתם הייתם עושים במקומי?" (אפשרות נפלאה נוספת: דמות אישה באתונה שמספרת על חייה מחוץ לאזרחות).',
+                classroomActivity: 'הפעלה בכיתה – "משפט היסטורי / עיתונאים בזמן אמת" (8 דקות): אחרי הקרנת האווטאר (45 שניות), הכיתה מתחלקת לשניים: תומכי הסנאט מול תומכי קיסר. כל קבוצה מנסחת תוך 2 דקות "שאלה נוקבת" לדמות או טיעון נגד דבריה, ובוחנים האם הדמות בסרטון הציגה תעמולה חד-צדדית.',
+                prompt: 'כתוב תסריט למונולוג דרמטי בן 50 שניות (כ-90 מילים בעברית קולחת) מפי יוליוס קיסר ברגע שלפני חציית נהר הרוביקון (49 לפנה"ס). הוא פונה ישירות לתלמידי היסטוריה, מציג את הדילמה שלו מול הסנאט הרומי, משלב פרטים היסטוריים מדויקים (המערכה בגאליה, פומפיוס, חוקי הרפובליקה), ומסיים בשאלה פתוחה ומאתגרת לכיתה. בנוסף, כתוב לי פרומפט באנגלית ליצירת תמונת פורטרט ריאליסטית שלו (מבט ישר למצלמה, תאורה טבעית, מתאים להנפשת אווטאר).'
+            },
+            {
+                id: 'curipod',
+                number: '05',
+                category: 'study',
+                categoryLabel: 'אתרים, שיעור וחקר',
+                name: 'Curipod (קיוריפוד)',
+                subtitle: 'שיעורים אינטראקטיביים בזמן אמת עם סקרים, ציור ומשוב AI מיידי',
+                icon: '⚡',
+                gradient: 'from-[#686280] to-[#807a99]',
+                accentBg: 'bg-[#f4f3f8]',
+                accentBorder: 'border-[#d6d2e6]',
+                accentText: 'text-[#4e4966]',
+                badgeBg: 'bg-[#e8e5f2] text-[#4e4966]',
+                links: [
+                    { label: 'פתיחת Curipod', url: 'https://curipod.com/' }
+                ],
+                whatItDoes: 'Curipod הוא כלי ליצירת שיעורים אינטראקטיביים חיים. התלמידים נכנסים מהטלפון (דרך קוד קצר, ללא צורך בהרשמה!) ומשתתפים בזמן אמת בשקופיות פעילות: ענן מילים, סקרי עמדות, שאלות פתוחות עם משוב AI אישי מיידי לשיפור הטיעון, הצבעה על תשובות חברים ואפילו שקופית ציור חופשי.',
+                pedagogicalValue: 'בשיעור רגיל עם מצגת, רק 3–4 תלמידים קבועים מרימים יד ועונים. בקיוריפוד 100% מהתלמידים – כולל השקטים והביישנים – כותבים, מציירים ומביעים עמדה בו-זמנית באנונימיות בטוחה. המורה רואה על המסך את התמונה הכיתתית המלאה ויכולה להתייחס בזמן אמת לתפיסות שגויות.',
+                steps: [
+                    'נכנסים ל-curipod.com ונרשמים עם חשבון גוגל (התוכנית החינמית מאפשרת יצירת שיעורים אינטראקטיביים מלאים).',
+                    'בוחרים "Create Lesson" – אפשר להיעזר במחולל ה-AI של קיוריפוד או לבנות 3–4 שקופיות פעילות ידנית בעברית (ענן מילים, שאלה פתוחה, סקר וציור).',
+                    'מוסיפים את השאלה הפתוחה המרכזית ומגדירים ב-AI Feedback את הקריטריון למשוב (למשל: "בדוק שהתלמיד נתן לפחות נימוק היסטורי אחד").',
+                    'בזמן ההצגה בכיתה לוחצים "Present". על המסך מופיע קוד הצטרפות ו-QR (בכתובת curi.live). התלמידים מצטרפים תוך 15 שניות ומתחילים לפעול!'
+                ],
+                exampleTitle: 'שיעור עמדות חי: "אלכסנדר מוקדון – כובש אכזר או מפיץ תרבות גאון?"',
+                exampleDesc: 'רצף של 3 שקופיות אינטראקטיביות המשולבות במצגת: (1) ענן מילים פתיחה: "כתבו מילה אחת שמתארת בעיניכם מנהיג גדול". (2) שקופית ציור (3 דקות): "ציירו חפץ או סמל אחד שמייצג את המיזוג התרבותי ההלניסטי". (3) שאלה פתוחה + הצבעה: "האם מגיע לאלכסנדר הכינוי \'הגדול\'? כתבו טיעון מבוסס עובדה אחת מהשיעור".',
+                classroomActivity: 'הפעלה בכיתה – "מד הטיעונים" (10 דקות): כל תלמיד כותב את עמדתו על אלכסנדר בנייד. לאחר שכולם שולחים, קיוריפוד מציג תשובות אנונימיות על הלוח והכיתה מצביעה ל-2 הטיעונים המנומקים ביותר. המורה מובילה דיון קצר על ההבדל בין נקודת המבט היוונית לנקודת המבט הפרסית/יהודית.',
+                prompt: 'תכנן עבורי מיני-שיעור בן 4 שקופיות אינטראקטיביות ל-Curipod (בעברית, לסטודנטים/תלמידי תיכון) בנושא "אלכסנדר מוקדון והתרבות ההלניסטית". לכל שקופית ציין את סוג הפעילות בקיוריפוד (ענן מילים / סקר / ציור / שאלה פתוחה), את השאלה המדויקת לתלמידים, ואת ההנחיה ל-AI Feedback שתבדוק אם התלמידים שילבו מושג היסטורי אחד לפחות (כמו פוליס, הלניזם, אלכסנדריה).'
+            },
+            {
+                id: 'gemini-suno',
+                number: '06',
+                category: 'media',
+                categoryLabel: 'אודיו, וידאו ושיר',
+                name: 'Gemini + Suno (ג\'ימיני + סונו)',
+                subtitle: 'כתיבת שיר היסטורי והלחנה מלאה בכל סגנון מוזיקלי',
+                icon: '🎵',
+                gradient: 'from-[#4b757d] to-[#638e96]',
+                accentBg: 'bg-[#f0f6f7]',
+                accentBorder: 'border-[#cce0e3]',
+                accentText: 'text-[#375960]',
+                badgeBg: 'bg-[#e1eef0] text-[#375960]',
+                links: [
+                    { label: 'פתיחת Gemini', url: 'https://gemini.google.com/' },
+                    { label: 'פתיחת Suno', url: 'https://suno.com/' }
+                ],
+                whatItDoes: 'שילוב סוחף שרותם את עולם המוזיקה להוראת היסטוריה: ב-Gemini כותבים מילות שיר קצביות, מחורזות ומדויקות היסטורית (כולל מושגי מפתח ותאריכים), ומעבירים אותן ל-Suno – כלי AI שמלחין, מעבד ושר את המילים בעברית (או אנגלית) בכל סגנון שתרצו: ראפ/היפ-הופ, רוק אפי, פופ, בלדה אקוסטית או טראפ.',
+                pedagogicalValue: 'מוזיקה וקצב הם ממריצי הזיכרון החזקים ביותר של המוח האנושי (אפקט המנמוניקה). במקום לשנן רשימת הבדלים בין אתונה לספרטה מתוך טבלה משעממת, התלמידים מזמזמים אותם – ובנוסף, ניתוח מילות השיר הופך לפעילות של אוריינות ביקורתית ("מה מדויק בשיר ומה הוקצן לטובת החרוז?").',
+                steps: [
+                    'פותחים את Gemini ומבקשים לכתוב שיר קצר (2 בתים ופזמון) בעברית פשוטה וברורה (כדאי לבקש ניקוד חלקי למילים נדירות כמו "סְפַּרְטָה" או "פּוֹלִיס" כדי שסונו ישיר אותן נכון!).',
+                    'נכנסים ל-suno.com, מתחברים בחינם (מקבלים קרדיטים יומיים בחינם) ולוחצים על "Create".',
+                    'מדליקים את מצב "Custom" (מותאם אישית): מדביקים את המילים בתיבת Lyrics, ובתיבת Style of Music רושמים באנגלית את הסגנון (למשל: Epic Rap Battle, Energetic Israeli Pop, Cinematic Orchestral Rock).',
+                    'לוחצים Create ומקבלים 2 גרסאות שונות! בוחרים את המוצלחת ביותר, מורידים או משתפים קישור – ומציגים את המילים על השקופית בזמן ההשמעה.'
+                ],
+                exampleTitle: '"קרב הראפ של יוון העתיקה: אתונה נגד ספרטה" / "בלדת חורבן טרויה"',
+                exampleDesc: 'שיר בסגנון Rap Battle קצבי שבו בית א\' הוא של אתונה (מתגאה בדמוקרטיה, בפילוסופים, באגורה, בתיאטרון ובצי המלחמה) ובית ב\' הוא של ספרטה (מתגאה בחינוך האגוגה, בלוחמים האמיצים, במשמעת הברזל ובכוחם של ההופליטים), עם פזמון קליט שמדגיש ששניהם שייכים לעולם הפוליס היווני.',
+                classroomActivity: 'הפעלה בכיתה – "מבקרי המוזיקה ההיסטוריים" (8 דקות): משמיעים את השיר (2 דקות) כשמילותיו מוקרנות על הלוח. התלמידים מקבלים 2 משימות: (1) לסמן את כל המושגים ההיסטוריים שזיהו בשיר, (2) לכתוב בקבוצות של 3 "בית שלישי" או 2 שורות מנקודת מבט שלא הושמעה בשיר (למשל: הלוט בספרטה או אישה באתונה).',
+                prompt: 'כתוב עבורי מילות שיר בעברית בסגנון "קרב ראפ" (Rap Battle) קצבי ומחורז בין אתונה לספרטה (2 בתים קצרים ופזמון אחד). שלב באופן מדויק וברור את המושגים: פוליס, דמוקרטיה, אגורה, פילוסופיה, אגוגה, לוחמים והלוטים. הקפד על משקל קצבי נוח להלחנה ב-Suno, הוסף תגיות מבנה באנגלית ([Verse 1], [Chorus], [Verse 2]), ונקד מילים יווניות כדי שההגייה בשירה תהיה ברורה.'
+            },
+            {
+                id: 'notebooklm',
+                number: '07',
+                category: 'study',
+                categoryLabel: 'אתרים, שיעור וחקר',
+                name: 'NotebookLM (נוטבוק אל אם)',
+                subtitle: 'פודקסט מבוסס מקורות, כרטיסיות שאלות ותשובות, ותוצרי קומיקס/ויזואליה',
+                icon: '📓',
+                gradient: 'from-[#786573] to-[#917d8b]',
+                accentBg: 'bg-[#f7f3f6]',
+                accentBorder: 'border-[#dfd1dc]',
+                accentText: 'text-[#5c4a57]',
+                badgeBg: 'bg-[#ede4eb] text-[#5c4a57]',
+                links: [
+                    { label: 'פתיחת NotebookLM', url: 'https://notebooklm.google.com/' }
+                ],
+                whatItDoes: 'NotebookLM הוא מחברת מחקר מבוססת AI של גוגל שעובדת בצורה שונה מצ\'אט רגיל: היא מסתמכת אך ורק על המקורות שאתם מעלים אליה (מאמרים אקדמיים, PDF, דפי ויקיפדיה, מסמכי גוגל או סרטוני יוטיוב). מתוך המקורות שלכם, ה-Studio של NotebookLM מפיק בלחיצת כפתור: (1) פודקסט קולח בעברית בין שני מגישים (Audio Overview), (2) כרטיסיות שאלות ותשובות ובוחן תרגול (Flashcards & Quiz), ו-(3) חומרים ויזואליים / קומיקס / מפות חשיבה ומצגות מבוססות-תסריט מתוך המקורות!',
+                pedagogicalValue: 'בהיסטוריה אמינות המקורות היא הכל! NotebookLM פותר את בעיית ה"הזיות" של ה-AI ומבסס כל תוצר על טקסטים מאושרים עם הפניות מדויקות. יתרה מכך, הוא מאפשר למידה מותאמת אישית (דיפרנציאציה) מושלמת: תלמיד שמיעתי מאזין לפודקסט, תלמיד חזותי קורא קומיקס/אינפוגרפיקה, ותלמיד שמתכונן לבוחן מתרגל עם כרטיסיות שאלות ותשובות.',
+                steps: [
+                    'נכנסים ל-notebooklm.google.com, לוחצים "Create new" ויוצרים מחברת חדשה לנושא המטלה.',
+                    'מעלים 2–4 מקורות איכותיים (למשל: סיכום ההרצאה, קטע מנאום פריקלס, מאמר על הרפובליקה הרומית או קישור אמין).',
+                    'להפקת פודקסט: בחלונית Studio בצד לוחצים על "Audio Overview" (אפשר ללחוץ Customize כדי לבקש התמקדות בשאלה מסוימת ולהגדיר עברית) ומפיקים שיחה מרתקת בין שני מגישים.',
+                    'להפקת כרטיסיות שאלות ותשובות: בחלונית Studio בוחרים "Flashcards" או "Quiz" (או מבקשים בצ\'אט לייצר סט שאלות-תשובות מדורג) לתרגול מושגים פעיל.',
+                    'להפקת קומיקס / סיפור ויזואלי: משתמשים ב-Studio ליצירת תוצר ויזואלי (Slide Deck / Infographic / תסריט פאנלים של קומיקס בעזרת הנחיה מדויקת מהמקורות) – ומציגים לתלמידים סיפור היסטורי מאויר שמבוסס 100% על המקורות!'
+                ],
+                exampleTitle: 'תחנת חקר משולשת: "אתונה מול רומא – מי בנתה שלטון טוב יותר?"',
+                exampleDesc: 'מעלים לנוטבוק את נאום ההספד של פריקלס וקטע של פוליביוס על חוקת רומא, ומפיקים 3 תוצרים משלימים למצגת: (1) קטע פודקסט בן 2 דקות שבו שני מגישים מתווכחים בלהט איזה משטר עדיף; (2) חפיסת 10 כרטיסיות שאלות ותשובות למושגי יסוד (סנאט, קונסול, וטו, אקלסיה, אוסטרקיזם); (3) סטריפ קומיקס בן 6 משבצות המתאר את "משפטו של סוקרטס" או "יום בסנאט הרומי" עם ציטוטים מהמקור.',
+                classroomActivity: 'הפעלה בכיתה – "בחירת תחנות הלמידה" (10 דקות): במקום לסכם בעל-פה, הסטודנטים פותחים בכיתה 3 אפשרויות לבחירת התלמידים: האזנה לקטע מהפודקסט וזיהוי 2 טיעונים מרכזיים, תחרות זוגות בכרטיסיות השאלות-תשובות, או קריאת הקומיקס והשלמת "בועת מחשבה" ביקורתית של הדמות השותקת.',
+                prompt: 'הנחיה מותאמת (Customize) בתוך NotebookLM:\n\nלפודקסט: "התמקדו בוויכוח ער ומסקרן בין שני המגישים בעברית בגובה העיניים לתלמידי תיכון: האם הדמוקרטיה האתונאית הייתה צודקת יותר מהרפובליקה הרומית? שלבו דוגמאות ישירות מהמקורות שהעליתי."\n\nלקומיקס (בצ\'אט / תוצר ויזואלי): "על בסיס המקורות בלבד, בנה תסריט לקומיקס חינוכי בן 6 פאנלים המתאר את משפטו של סוקרטס באתונה. לכל פאנל פרט: תיאור הסצנה הוויזואלית, טקסט קצר בבועות הדיבור המבוסס על הטיעונים במקור, ושאלת חשיבה אחת בסוף הקומיקס."'
+            }
+        ];
+
+        // =========================================================================
+        // מצב האפליקציה (תצוגת לשוניות רגילה מול תצוגת הכל פתוח)
+        // =========================================================================
+        let expandAllMode = false;
+        let currentFilter = 'all';
+
+        // =========================================================================
+        // רינדור כרטיסי הכלים לעמוד
+        // =========================================================================
+        function renderTools(filter = 'all') {
+            const container = document.getElementById('toolsGrid');
+            if (!container) return;
+
+            const filtered = filter === 'all'
+                ? toolsData
+                : toolsData.filter(tool => tool.category === filter);
+
+            container.innerHTML = filtered.map(tool => `
+                <article id="card-${tool.id}" class="bg-[#fdfcfa] rounded-3xl shadow-soft border border-stone-200/90 overflow-hidden transition-all duration-300 hover:shadow-md animate-fadeIn">
+                    <!-- כותרת עליונה רגועה לכל כלי -->
+                    <div class="bg-gradient-to-l ${tool.gradient} p-6 sm:p-8 text-stone-50 relative overflow-hidden">
+                        <div class="absolute inset-0 classical-pattern opacity-15 pointer-events-none"></div>
+                        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
+                            <div class="flex items-start sm:items-center gap-4">
+                                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-3xl sm:text-4xl shadow-inner shrink-0">
+                                    ${tool.icon}
+                                </div>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                                        <span class="px-2.5 py-0.5 rounded-full bg-black/20 text-stone-50 text-xs font-extrabold tracking-wider">כלי ${tool.number}</span>
+                                        <span class="px-2.5 py-0.5 rounded-full bg-white/15 text-stone-50 text-xs font-semibold">${tool.categoryLabel}</span>
+                                    </div>
+                                    <h3 class="font-serif text-2xl sm:text-3xl font-bold leading-tight">${tool.name}</h3>
+                                    <p class="text-stone-100/90 text-sm sm:text-base mt-1 font-light">${tool.subtitle}</p>
+                                </div>
+                            </div>
+
+                            <!-- קישורים ישירים לכלי -->
+                            <div class="flex flex-wrap gap-2.5 shrink-0 no-print">
+                                ${tool.links.map(link => `
+                                    <a href="${link.url}" target="_blank" rel="noopener noreferrer"
+                                       class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#fdfcfa] text-slate-800 font-bold text-xs sm:text-sm shadow-sm hover:bg-[#f2e8da] hover:scale-105 transition-all">
+                                        <span>${link.label}</span>
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                        </svg>
+                                    </a>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- סרגל לשוניות פנימי -->
+                    <div class="border-b border-stone-200 bg-[#f6f3ee]/80 px-4 sm:px-8 pt-3 no-print ${expandAllMode ? 'hidden' : ''}" role="tablist">
+                        <div class="flex gap-1.5 sm:gap-2 overflow-x-auto pb-0">
+                            <button onclick="switchTab('${tool.id}', 'overview')" data-tab-btn="${tool.id}-overview"
+                                class="tab-btn-${tool.id} px-4 py-3 text-xs sm:text-sm font-bold rounded-t-xl border-b-2 border-[#3e5b63] text-[#2f4550] bg-[#fdfcfa] whitespace-nowrap transition-all cursor-pointer">
+                                💡 מה עושים וערך מוסף
+                            </button>
+                            <button onclick="switchTab('${tool.id}', 'guide')" data-tab-btn="${tool.id}-guide"
+                                class="tab-btn-${tool.id} px-4 py-3 text-xs sm:text-sm font-bold rounded-t-xl border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap transition-all cursor-pointer">
+                                📋 מדריך למשתמש
+                            </button>
+                            <button onclick="switchTab('${tool.id}', 'example')" data-tab-btn="${tool.id}-example"
+                                class="tab-btn-${tool.id} px-4 py-3 text-xs sm:text-sm font-bold rounded-t-xl border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap transition-all cursor-pointer">
+                                🏛️ דוגמה: יוון ורומא
+                            </button>
+                            <button onclick="switchTab('${tool.id}', 'prompt')" data-tab-btn="${tool.id}-prompt"
+                                class="tab-btn-${tool.id} px-4 py-3 text-xs sm:text-sm font-bold rounded-t-xl border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap transition-all cursor-pointer">
+                                ✨ פרומפט להעתקה
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- תוכן הלשוניות -->
+                    <div class="p-6 sm:p-8 space-y-6">
+                        
+                        <!-- לשונית 1: סקירה + הערך המוסף הפדגוגי -->
+                        <div id="panel-${tool.id}-overview" class="tool-tab-panel panel-${tool.id} animate-fadeIn">
+                            ${expandAllMode ? '<h4 class="text-sm font-extrabold uppercase tracking-wider text-[#3e5b63] mb-3">💡 מה אפשר לעשות איתו והערך המוסף</h4>' : ''}
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                                <div class="lg:col-span-7">
+                                    <h4 class="text-base font-extrabold text-slate-800 mb-2 flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-[#4c6b82]"></span>
+                                        מה אפשר לעשות עם הכלי?
+                                    </h4>
+                                    <p class="text-slate-700 leading-relaxed text-sm sm:text-base">
+                                        ${tool.whatItDoes}
+                                    </p>
+                                </div>
+                                <div class="lg:col-span-5 ${tool.accentBg} ${tool.accentBorder} border rounded-2xl p-5">
+                                    <h4 class="text-sm sm:text-base font-extrabold ${tool.accentText} mb-2 flex items-center gap-2">
+                                        <span>🌟</span>
+                                        <span>הערך המוסף על פני מצגת פאסיבית</span>
+                                    </h4>
+                                    <p class="text-slate-700 text-sm leading-relaxed">
+                                        ${tool.pedagogicalValue}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- לשונית 2: מדריך למשתמש שלב-אחר-שלב -->
+                        <div id="panel-${tool.id}-guide" class="tool-tab-panel panel-${tool.id} ${expandAllMode ? 'pt-6 border-t border-stone-100' : 'hidden'} animate-fadeIn">
+                            <h4 class="text-base font-extrabold text-slate-800 mb-4 flex items-center gap-2">
+                                <span>📋</span>
+                                <span>מדריך למשתמש – איך עובדים איתו צעד אחר צעד?</span>
+                            </h4>
+                            <ol class="space-y-3">
+                                ${tool.steps.map((step, idx) => `
+                                    <li class="flex items-start gap-3.5 bg-[#f7f5f0] rounded-2xl p-4 border border-stone-200/60">
+                                        <span class="w-7 h-7 rounded-xl bg-gradient-to-br ${tool.gradient} text-stone-50 font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">
+                                            ${idx + 1}
+                                        </span>
+                                        <span class="text-slate-700 text-sm sm:text-base leading-relaxed pt-0.5">${step}</span>
+                                    </li>
+                                `).join('')}
+                            </ol>
+                        </div>
+
+                        <!-- לשונית 3: דוגמה והפעלה ביוון ורומא העתיקה -->
+                        <div id="panel-${tool.id}-example" class="tool-tab-panel panel-${tool.id} ${expandAllMode ? 'pt-6 border-t border-stone-100' : 'hidden'} animate-fadeIn">
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                <div class="bg-[#faf5ec] border border-[#e6d9c5] rounded-2xl p-5 sm:p-6">
+                                    <span class="inline-block px-2.5 py-1 rounded-lg bg-[#efe2cd] text-[#6e5034] text-xs font-extrabold mb-3">
+                                        🏛️ דוגמה להוראת היסטוריה (יוון ורומא)
+                                    </span>
+                                    <h4 class="font-serif text-xl font-bold text-slate-800 mb-2.5">${tool.exampleTitle}</h4>
+                                    <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                                        ${tool.exampleDesc}
+                                    </p>
+                                </div>
+
+                                <div class="bg-[#f1f6f5] border border-[#cfe0dd] rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+                                    <div>
+                                        <span class="inline-block px-2.5 py-1 rounded-lg bg-[#dcebe8] text-[#355751] text-xs font-extrabold mb-3">
+                                            👩‍🏫 רעיון להפעלה חיה בכיתה
+                                        </span>
+                                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                                            ${tool.classroomActivity}
+                                        </p>
+                                    </div>
+                                    <div class="mt-4 pt-3 border-t border-[#cfe0dd]/70 text-xs text-[#3b5e57] font-semibold">
+                                        💡 טיפ: שלבו את ההפעלה באמצע או בסוף המצגת כדי לשבור את הרצף וליצור דיון.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- לשונית 4: פרומפט מוכן להעתקה -->
+                        <div id="panel-${tool.id}-prompt" class="tool-tab-panel panel-${tool.id} ${expandAllMode ? 'pt-6 border-t border-stone-100' : 'hidden'} animate-fadeIn">
+                            <div class="bg-[#2c3d45] rounded-2xl p-5 sm:p-6 text-stone-100 relative">
+                                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                                    <span class="text-xs sm:text-sm font-bold text-[#ebd6b7] flex items-center gap-2">
+                                        <span>✨</span>
+                                        <span>פרומפט מוכן לשימוש מיידי (ניתן להתאים לכל נושא אחר)</span>
+                                    </span>
+                                    <button onclick="copyPromptText('${tool.id}')"
+                                        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#e6cfb2] hover:bg-[#dcc09c] text-[#24333a] text-xs sm:text-sm font-extrabold transition-all shadow-sm cursor-pointer">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                        </svg>
+                                        <span>העתק פרומפט</span>
+                                    </button>
+                                </div>
+                                <pre id="prompt-text-${tool.id}" class="whitespace-pre-wrap font-sans text-sm sm:text-base text-stone-100/95 leading-relaxed bg-[#233238] rounded-xl p-4 border border-[#3d525c]">${tool.prompt}</pre>
+                            </div>
+                        </div>
+
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // =========================================================================
+        // החלפת לשונית בתוך כרטיס כלי ספציפי
+        // =========================================================================
+        function switchTab(toolId, tabName) {
+            try {
+                // הסתרת כל הפאנלים של הכלי הזה
+                const panels = document.querySelectorAll(`.panel-${toolId}`);
+                panels.forEach(p => p.classList.add('hidden'));
+
+                // הצגת הפאנל הנבחר
+                const targetPanel = document.getElementById(`panel-${toolId}-${tabName}`);
+                if (targetPanel) {
+                    targetPanel.classList.remove('hidden');
+                }
+
+                // עדכון עיצוב הכפתורים
+                const buttons = document.querySelectorAll(`.tab-btn-${toolId}`);
+                buttons.forEach(btn => {
+                    const isSelected = btn.getAttribute('data-tab-btn') === `${toolId}-${tabName}`;
+                    if (isSelected) {
+                        btn.classList.add('border-[#3e5b63]', 'text-[#2f4550]', 'bg-[#fdfcfa]');
+                        btn.classList.remove('border-transparent', 'text-slate-600');
+                    } else {
+                        btn.classList.remove('border-[#3e5b63]', 'text-[#2f4550]', 'bg-[#fdfcfa]');
+                        btn.classList.add('border-transparent', 'text-slate-600');
+                    }
+                });
+            } catch (err) {
+                console.error('Error switching tab:', err);
+            }
+        }
+
+        // =========================================================================
+        // סינון כלים לפי קטגוריה
+        // =========================================================================
+        function filterTools(category) {
+            currentFilter = category;
+            renderTools(category);
+
+            // עדכון מראה כפתורי הסינון
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-filter') === category;
+                if (isSelected) {
+                    btn.className = 'filter-btn active px-4 py-2 rounded-xl text-sm font-bold bg-[#3e5b63] text-white shadow-sm transition-all cursor-pointer';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-600 border border-stone-200 hover:border-[#68877d] transition-all cursor-pointer';
+                }
+            });
+        }
+
+        // =========================================================================
+        // מצב "הרחב הכל / תצוגת לשוניות" (שימושי להדפסה או קריאה רציפה)
+        // =========================================================================
+        function toggleAllPanelsMode() {
+            expandAllMode = !expandAllMode;
+            const btnText = document.getElementById('toggleAllViewText');
+            if (btnText) {
+                btnText.textContent = expandAllMode ? 'תצוגת לשוניות' : 'הרחב הכל';
+            }
+            renderTools(currentFilter);
+            showToast(expandAllMode ? 'כל הסעיפים בכל הכלים הורחבו לתצוגה מלאה' : 'חזרת לתצוגת לשוניות ממוקדת');
+        }
+
+        // =========================================================================
+        // העתקה ללוח באמצעות execCommand (תאימות מלאה גם בתוך iFrame)
+        // =========================================================================
+        function copyTextToClipboard(text, successMsg = 'הפרומפט הועתק ללוח!') {
+            try {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.setAttribute('readonly', '');
+                textarea.style.position = 'fixed';
+                textarea.style.top = '-9999px';
+                document.body.appendChild(textarea);
+                textarea.select();
+                textarea.setSelectionRange(0, 99999);
+                const ok = document.execCommand('copy');
+                document.body.removeChild(textarea);
+
+                if (ok) {
+                    showToast(successMsg);
+                } else {
+                    showToast('ניתן לסמן ולהעתיק את הטקסט ידנית');
+                }
+            } catch (err) {
+                console.error('Copy failed:', err);
+                showToast('שגיאה בהעתקה – ניתן להעתיק ידנית');
+            }
+        }
+
+        function copyPromptText(toolId) {
+            const el = document.getElementById(`prompt-text-${toolId}`);
+            if (el) {
+                copyTextToClipboard(el.textContent.trim(), 'הפרומפט הועתק! הדביקו אותו ישירות בכלי ✨');
+            }
+        }
+
+        // =========================================================================
+        // הודעת Toast צפה (חלופה אסתטית ל-alert)
+        // =========================================================================
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toastMessage');
+            if (!toast || !msgEl) return;
+
+            msgEl.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2800);
+        }
+
+        // =========================================================================
+        // איפוס כרטיסיות ההתנסות החיה
+        // =========================================================================
+        function resetAllFlashcards() {
+            document.querySelectorAll('.flip-card').forEach(card => {
+                card.classList.remove('flipped');
+            });
+            showToast('כל הכרטיסיות אופסו');
+        }
+
+        // =========================================================================
+        // לוגיקת "מצפן בחירת כלי" האינטראקטיבי
+        // =========================================================================
+        const topicTitles = {
+            athens_sparta: 'הדמוקרטיה באתונה מול ספרטה',
+            mythology: 'המיתולוגיה היוונית והרומית',
+            alexander: 'אלכסנדר מוקדון והתקופה ההלניסטית',
+            republic: 'הרפובליקה הרומית ויוליוס קיסר',
+            pompeii: 'חיי היומיום ברומא העתיקה ופומפיי'
+        };
+
+        const goalRecommendations = {
+            empathy: {
+                toolId: 'avatars-studio-hedra-did',
+                toolName: 'אווטארים מדברים (הסטודיו של גוגל + Hedra / D-ID)',
+                icon: '🗣️',
+                why: 'כדי לגעת בלב התלמידים וליצור הזדהות אמיתית עם העבר, אין כמו דמות היסטורית שפונה ישירות אליהם ומציגה דילמה אישית.',
+                buildIdea: (topic) => `הכינו מונולוג דרמטי בן 45 שניות מפי דמות שחיה בתקופת "${topic}" (אזרח, מנהיג או אישה שקולה לא נשמע) שמבקשת את עצת הכיתה.`,
+                buildPrompt: (topic) => `כתוב תסריט למונולוג של 50 שניות בגוף ראשון בעברית מפי דמות היסטורית מתקופת ${topic}. הדמות פונה לתלמידים, מתארת דילמה אמיתית מחייה ומשלבת 2 פרטים היסטוריים מדויקים, ומסיימת בשאלה פתוחה לדיון בכיתה.`
+            },
+            play: {
+                toolId: 'gemini-canvas',
+                toolName: 'Gemini Canvas או Claude Artifacts',
+                icon: '🎮',
+                why: 'שני הכלים מאפשרים לבנות תוך דקות משחק אינטראקטיבי שבו התלמידים פועלים, מתלבטים, מסדרים כרונולוגיה ולומדים ממשוב מיידי.',
+                buildIdea: (topic) => `בנו משחק קבלת החלטות או משחק מיון כרונולוגי בנושא "${topic}" עם מד ניקוד ורמזים היסטוריים לכל שאלה.`,
+                buildPrompt: (topic) => `בנה עבורי משחק אינטראקטיבי בעברית (RTL, קובץ HTML יחיד) לתלמידי היסטוריה בנושא ${topic}. כלול 5 שלבים של החלטה או שאלות מיון, משוב היסטורי קצר ומדויק לאחר כל תשובה, וסיכום תוצאות בסוף.`
+            },
+            debate: {
+                toolId: 'curipod',
+                toolName: 'Curipod (קיוריפוד)',
+                icon: '⚡',
+                why: 'קיוריפוד מוודא שכל התלמידים בכיתה (ולא רק 2 מצביעים) מביעים עמדה מהנייד, מציירים ומקבלים משוב AI על הטיעון שלהם.',
+                buildIdea: (topic) => `שלבו 3 שקופיות חיות בנושא "${topic}": ענן מילים פתיחה, סקר עמדות במחלוקת, ושאלה פתוחה עם הצבעה כיתתית לטיעון המשכנע ביותר.`,
+                buildPrompt: (topic) => `הצע 3 שקופיות אינטראקטיביות ל-Curipod בנושא ${topic}: (1) שאלת ענן מילים לפתיחה, (2) משימת ציור סמלית, (3) דילמה ערכית לשאלה פתוחה עם קריטריון למשוב AI.`
+            },
+            memory: {
+                toolId: 'gemini-suno',
+                toolName: 'כתיבת שיר בג\'ימיני + הלחנה ב-Suno',
+                icon: '🎵',
+                why: 'חרוזים וקצב עוקפים את מחסום השיעמום וצורבים מושגים ותהליכים היסטוריים בזיכרון לטווח ארוך – מושלם כסיום בלתי נשכח למצגת!',
+                buildIdea: (topic) => `כתבו שיר היפ-הופ או רוק אפי קצר על "${topic}" שכולל 5 מושגי חובה, ותנו לכיתה לנתח את המילים ולזהות את העובדות ההיסטוריות.`,
+                buildPrompt: (topic) => `כתוב מילות שיר קצבי ומחורז בעברית (2 בתים ופזמון) המתאים להלחנה ב-Suno בנושא ${topic}. שלב 5 מושגי מפתח היסטוריים מדויקים, הוסף תגיות [Verse] ו-[Chorus], ושמור על קצב קליט וברור.`
+            },
+            explore: {
+                toolId: 'notebooklm',
+                toolName: 'NotebookLM או Google Sites + Gemini',
+                icon: '📓',
+                why: 'להעמקה מבוססת מקורות וללמידה בקצב אישי: NotebookLM יפיק פודקסט, קומיקס וכרטיסיות מהמקורות שלכם, ו-Google Sites יארוז הכל כמוזיאון וירטואלי.',
+                buildIdea: (topic) => `העלו 3 מקורות אמינים על "${topic}" ל-NotebookLM להפקת פודקסט וכרטיסיות תרגול, או בנו אתר מוזיאון קטן ב-Google Sites עם תחנות חקר.`,
+                buildPrompt: (topic) => `בהתבסס על המקורות בנושא ${topic}, צור: (1) 6 כרטיסיות שאלות ותשובות למושגי מפתח, (2) תסריט קצר לקומיקס בן 4 משבצות שממחיש אירוע מרכזי, ו-(3) שאלת השוואה לדיון בכיתה.`
+            }
+        };
+
+        let currentRecommendedPrompt = '';
+
+        function updateRecommendation() {
+            const topicKey = document.getElementById('topicSelect').value;
+            const goalKey = document.getElementById('goalSelect').value;
+            const box = document.getElementById('recommendationBox');
+            if (!box) return;
+
+            const topicLabel = topicTitles[topicKey];
+            const rec = goalRecommendations[goalKey];
+            const idea = rec.buildIdea(topicLabel);
+            currentRecommendedPrompt = rec.buildPrompt(topicLabel);
+
+            box.innerHTML = `
+                <div class="flex items-start justify-between gap-3 mb-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-12 h-12 rounded-2xl bg-[#eaf1ef] flex items-center justify-center text-2xl shrink-0">${rec.icon}</span>
+                        <div>
+                            <div class="text-xs font-extrabold text-[#496d66] uppercase">הכלי המומלץ עבורך:</div>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-slate-800">${rec.toolName}</h3>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed mb-3">${rec.why}</p>
+                <div class="bg-[#faf5ec] border border-[#e6d9c5] rounded-xl p-3.5 mb-4">
+                    <div class="text-xs font-extrabold text-[#6e5034] mb-1">💡 הרעיון המותאם למטלה שלך:</div>
+                    <p class="text-sm text-slate-700 leading-relaxed">${idea}</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button onclick="copyRecommendedPrompt()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#3e5b63] hover:bg-[#314950] text-white text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer">
+                        <span>✨ העתק פרומפט מותאם</span>
+                    </button>
+                    <a href="#card-${rec.toolId}" onclick="filterTools('all')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-700 text-xs sm:text-sm font-bold transition-all">
+                        <span>למדריך המלא של הכלי ↑</span>
+                    </a>
+                </div>
+            `;
+        }
+
+        function copyRecommendedPrompt() {
+            if (currentRecommendedPrompt) {
+                copyTextToClipboard(currentRecommendedPrompt, 'הפרומפט המותאם אישית הועתק ללוח!');
+            }
+        }
+
+        // =========================================================================
+        // אתחול העמוד בעת טעינת ה-DOM
+        // =========================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                renderTools('all');
+                updateRecommendation();
+
+                // תמיכה במקלדת (Enter/Space) להיפוך כרטיסיות נגיש
+                document.querySelectorAll('.flip-card').forEach(card => {
+                    card.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            card.classList.toggle('flipped');
+                        }
+                    });
+                });
+            } catch (error) {
+                console.error('Initialization error:', error);
+            }
+        });
+    </script>
+</body>
+</html>
